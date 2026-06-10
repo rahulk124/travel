@@ -1,0 +1,97 @@
+.blogs-header {
+  padding: calc(var(--nav-h) + 3rem) 0 3rem;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  background-image: url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1400');
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+.blogs-header::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: rgba(15,23,42,.78);
+}
+.blogs-header .container { position: relative; }
+
+.blogs-controls {
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.search-form {
+  display: flex;
+  gap: .6rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.tag-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+.tag-btn {
+  padding: .35rem .85rem;
+  border-radius: 99px;
+  border: 1.5px solid var(--border);
+  font-size: .8rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  background: #fff;
+  transition: all .15s;
+  cursor: pointer;
+}
+.tag-btn:hover { border-color: var(--accent); color: var(--accent); }
+.tag-btn.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.results-count {
+  font-size: .875rem;
+  color: var(--ink-muted);
+  margin-bottom: 1.5rem;
+}
+
+.blogs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+.empty-state h3 { font-family: var(--font-display); font-size: 1.5rem; }
+.empty-state p { color: var(--ink-muted); margin-bottom: .5rem; }
+
+.loading-center { display: flex; justify-content: center; padding: 5rem 0; }
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: .5rem;
+  margin-top: 3rem;
+}
+.page-btn {
+  width: 40px; height: 40px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  font-size: .875rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  background: #fff;
+  cursor: pointer;
+  transition: all .15s;
+}
+.page-btn:hover { border-color: var(--accent); color: var(--accent); }
+.page-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+@media (max-width: 1024px) { .blogs-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .blogs-grid { grid-template-columns: 1fr; } }

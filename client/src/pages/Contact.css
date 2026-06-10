@@ -1,0 +1,111 @@
+.contact-hero {
+  padding: calc(var(--nav-h) + 3rem) 0 3.5rem;
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  position: relative;
+  overflow: hidden;
+}
+.contact-hero::after {
+  content: '✈';
+  position: absolute;
+  right: 8%;
+  top: 50%;
+  transform: translateY(-50%) rotate(20deg);
+  font-size: 12rem;
+  opacity: .05;
+}
+.contact-hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: #fff;
+  margin: .4rem 0 .75rem;
+}
+.contact-hero p {
+  color: rgba(255,255,255,.75);
+  font-size: 1.05rem;
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 4rem;
+  padding: 4rem 0 5rem;
+  align-items: start;
+}
+
+.form-section-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  margin-bottom: 1.75rem;
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+/* Info sidebar */
+.contact-info {
+  position: sticky;
+  top: calc(var(--nav-h) + 2rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.info-block {
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+}
+.info-icon { font-size: 1.5rem; margin-bottom: .4rem; }
+.info-block h3 {
+  font-family: var(--font-body);
+  font-size: .9rem;
+  font-weight: 600;
+  margin-bottom: .25rem;
+  color: var(--ink);
+}
+.info-block p { font-size: .875rem; color: var(--ink-muted); }
+
+.what-we-offer {
+  background: var(--ink);
+  border-radius: var(--radius-md);
+  padding: 1.4rem;
+}
+.what-we-offer h3 {
+  font-family: var(--font-body);
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.5);
+  margin-bottom: 1rem;
+}
+.what-we-offer ul { list-style: none; }
+.what-we-offer li {
+  display: flex;
+  align-items: flex-start;
+  gap: .6rem;
+  font-size: .875rem;
+  color: rgba(255,255,255,.8);
+  padding: .35rem 0;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+}
+.what-we-offer li:last-child { border-bottom: none; }
+.check {
+  color: #34d399;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: .1rem;
+}
+
+@media (max-width: 1024px) {
+  .contact-layout { grid-template-columns: 1fr; gap: 2rem; }
+  .contact-info { position: static; flex-direction: row; flex-wrap: wrap; }
+  .info-block { flex: 1; min-width: 200px; }
+  .what-we-offer { flex: 1 1 100%; }
+}
+@media (max-width: 640px) {
+  .form-row { grid-template-columns: 1fr; }
+  .info-block { flex: 1 1 100%; }
+}
